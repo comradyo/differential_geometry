@@ -538,7 +538,7 @@ export class Ellipsoid extends Surface2D {
     // TODO: посчитать самому (правда, мб это не сильно поможет для вычислений)
     G(u, v) {
         let su = Math.sin(u), cu = Math.cos(u), sv = Math.sin(v), cv = Math.cos(v);
-        let g_uv = cu * sv * su * sv * (this.rY ** 2 - this.rX ** 2);
+        let g_uv = su * sv * cu * cv * (this.rY ** 2 - this.rX ** 2);
 
         return [
             [sv ** 2 * (this.rX ** 2 * su ** 2 + this.rY ** 2 * cu ** 2), g_uv],
